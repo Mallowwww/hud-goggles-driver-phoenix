@@ -1,0 +1,8 @@
+Package: hud-goggles-driver
+Version: 0.0.1-1
+Section: kernel
+Priority: optional
+Architecture: phoenix
+Maintainer: Mallowwww <mallowhorton@proton.me>
+Description: HUD Goggles driver for PhoenixOS
+ Provides a driver for using the HUD Goggles from CC: HUD Goggles
