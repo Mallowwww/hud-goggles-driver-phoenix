@@ -34,9 +34,9 @@ local function oneArgRootMethod(method)
     end
 end
 
-local peripheral_hud_goggles = {
-    name = "peripheral_hudGoggles",
-    type = "hud_goggles",
+local peripheral_hud_glasses = {
+    name = "peripheral_hudGlasses",
+    type = "hud_glasses",
     properties = {},
     methods = {
         write = oneArgRootMethod("write")("string", "number", "boolean"),
@@ -71,26 +71,26 @@ local peripheral_hud_goggles = {
     }
 }
 
-function peripheral_hud_goggles.methods:blit(text, fgColors, bgColors)
+function peripheral_hud_glasses.methods:blit(text, fgColors, bgColors)
     expect(1, text, "string")
     expect(2, fgColors, "string")
     expect(3, bgColors, "string")
     self.internalState.peripheral.call(self.id, "blit", text, fgColors, bgColors)
 end
 
-function peripheral_hud_goggles.methods:setCursorPos(x, y)
+function peripheral_hud_glasses.methods:setCursorPos(x, y)
     expect(1, x, "number")
     expect(2, y, "number")
     self.internalState.peripheral.call(self.id, "setCursorPos", x, y)
 end
 
-function peripheral_hud_goggles.methods:setSize(w, h)
+function peripheral_hud_glasses.methods:setSize(w, h)
     expect(1, w, "number")
     expect(2, h, "number")
     self.internalState.peripheral.call(self.id, "setSize", w, h)
 end
 
-function peripheral_hud_goggles.methods:setPaletteColor(c, ...)
+function peripheral_hud_glasses.methods:setPaletteColor(c, ...)
     expect(1, c, "number")
     for i,j in pairs({ ... }) do
         expect(i+1, j, "number")
@@ -98,7 +98,7 @@ function peripheral_hud_goggles.methods:setPaletteColor(c, ...)
     self.internalState.peripheral.call(self.id, "setPaletteColour", c, ...)
 end
 
-function peripheral_hud_goggles.methods:setPaletteColour(c, ...)
+function peripheral_hud_glasses.methods:setPaletteColour(c, ...)
     expect(1, c, "number")
     for i,j in pairs({ ... }) do
         expect(i+1, j, "number")
@@ -106,4 +106,10 @@ function peripheral_hud_goggles.methods:setPaletteColour(c, ...)
     self.internalState.peripheral.call(self.id, "setPaletteColour", c, ...)
 end
 
-registerDriver(peripheral_hud_goggles)
+registerDriver(peripheral_hud_glasses)
+
+return {
+    unload = function()
+        deregisterDriver(peripheral_hud_glasses)
+    end
+}
